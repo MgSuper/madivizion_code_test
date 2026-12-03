@@ -97,7 +97,7 @@ abstract class AppLocalizations {
   /// The name of the application
   ///
   /// In en, this message translates to:
-  /// **'Startup Launcher'**
+  /// **'J\'Donuts'**
   String get appName;
 
   /// Title for the home screen
