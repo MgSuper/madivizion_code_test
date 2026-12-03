@@ -40,14 +40,6 @@ class App extends StatelessWidget {
                 supportedLocales: AppLocalizations.supportedLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 builder: (context, child) {
-                  if (!config.isProd) {
-                    return Banner(
-                      message: config.bannerLabel,
-                      location: BannerLocation.topEnd,
-                      color: config.bannerColor,
-                      child: child!,
-                    );
-                  }
                   return child!;
                 },
               );

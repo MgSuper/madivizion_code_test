@@ -42,7 +42,7 @@ dependencies:
   # Networking
   dio: ^5.9.2
   pretty_dio_logger: ^1.4.0
-  connectivity_plus: ^7.1.1
+  connectivity_plus: ^6.1.5
   # Local Storage
   shared_preferences: ^2.5.5
   flutter_secure_storage: ^10.0.0

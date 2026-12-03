@@ -1,14 +1,14 @@
 flutter_native_splash:
   color: "#FFFFFF"
-  image: assets/splash/splash_logo.png
+  image: assets/splash/jdonut_logo.png
 
   color_dark: "#121212"
-  image_dark: assets/splash/splash_logo.png
+  image_dark: assets/splash/jdonut_logo.png
 
   android_12:
     color: "#FFFFFF"
-    image: assets/splash/splash_logo.png
+    image: assets/splash/jdonut_logo.png
     color_dark: "#121212"
-    image_dark: assets/splash/splash_logo.png
+    image_dark: assets/splash/jdonut_logo.png
 
   web: false
