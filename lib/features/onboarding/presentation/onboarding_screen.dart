@@ -1,206 +1,137 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:jdonuts/app/localization/locale_cubit.dart';
-import 'package:jdonuts/app/routes/app_routes.dart';
-import 'package:jdonuts/core/extensions/l10n.dart';
-import 'package:jdonuts/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:jdonuts/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:jdonuts/features/onboarding/presentation/typewriter_text.dart';
+import 'package:jdonuts/app/theme/app_colors.dart';
+import 'package:jdonuts/app/theme/app_spacing.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
-
-class _OnboardingScreenState extends State<OnboardingScreen> {
-  late final PageController _pageController;
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _finish(BuildContext context) async {
-    await context.read<OnboardingCubit>().complete();
-    if (!context.mounted) return;
-    context.go(AppRoutes.home);
+  void _openAuth(BuildContext context, String mode) {
+    context.go('/auth/$mode');
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final theme = Theme.of(context);
 
-    final titles = [
-      l10n.onboardingTitle1,
-      l10n.onboardingTitle2,
-      l10n.onboardingTitle3,
-      l10n.onboardingTitle4,
-    ];
-
-    final descs = [
-      l10n.onboardingDesc1,
-      l10n.onboardingDesc2,
-      l10n.onboardingDesc3,
-      l10n.onboardingDesc4,
-    ];
-
-    final totalPages = titles.length;
-
-    return BlocBuilder<OnboardingCubit, OnboardingState>(
-      builder: (context, state) {
-        final isLastPage = state.currentPage == totalPages - 1;
-
-        return Scaffold(
-          appBar: AppBar(
-            actions: [
-              const _LanguageDropdown(),
-              TextButton(
-                onPressed: state.isSubmitting ? null : () => _finish(context),
-                child: Text(context.l10n.skip),
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.pageHorizontal),
+          child: Column(
+            children: [
+              const Spacer(flex: 2),
+              Container(
+                width: 190,
+                height: 190,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: Text('🍩', style: TextStyle(fontSize: 100)),
+                ),
               ),
-            ],
-          ),
-          body: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
+              const SizedBox(height: AppSpacing.xxl),
+              Text(
+                'Round food for every mood',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                'Your favorite J’Donuts treats are just a few taps away.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  height: 1.5,
+                ),
+              ),
+              const Spacer(flex: 3),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => _openAuth(context, 'register'),
+                  child: const Text('Let’s get started'),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () => _openAuth(context, 'login'),
+                  child: const Text('Log in'),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(
+                'Or continue with',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _pageController,
-                      itemCount: totalPages,
-                      onPageChanged: (index) {
-                        context.read<OnboardingCubit>().setPage(index);
-                      },
-                      itemBuilder: (context, index) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Spacer(),
-                            TypewriterText(
-                              key: ValueKey('title_$index'),
-                              text: titles[index],
-                              style: Theme.of(context).textTheme.headlineMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              descs[index],
-                              style: Theme.of(context).textTheme.bodyLarge
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                    height: 1.4,
-                                  ),
-                            ),
-                            const Spacer(flex: 2),
-                          ],
-                        );
-                      },
-                    ),
+                  _SocialButton(
+                    label: 'Google',
+                    onPressed: () => _showUnavailable(context, 'Google'),
                   ),
-                  Row(
-                    children: List.generate(
-                      totalPages,
-                      (index) => Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: state.currentPage == index
-                                ? Theme.of(context).colorScheme.primary
-                                : Theme.of(
-                                    context,
-                                  ).colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                        ),
-                      ),
-                    ),
+                  const SizedBox(width: AppSpacing.md),
+                  _SocialButton(
+                    label: 'Apple',
+                    onPressed: () => _showUnavailable(context, 'Apple'),
                   ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: state.isSubmitting
-                          ? null
-                          : () async {
-                              if (isLastPage) {
-                                await _finish(context);
-                              } else {
-                                await _pageController.nextPage(
-                                  duration: const Duration(milliseconds: 280),
-                                  curve: Curves.easeOut,
-                                );
-                              }
-                            },
-                      child: state.isSubmitting
-                          ? const SizedBox(
-                              height: 18,
-                              width: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(
-                              isLastPage
-                                  ? context.l10n.getStarted
-                                  : context.l10n.next,
-                            ),
-                    ),
+                  const SizedBox(width: AppSpacing.md),
+                  _SocialButton(
+                    label: 'Facebook',
+                    onPressed: () => _showUnavailable(context, 'Facebook'),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: AppSpacing.xl),
+              Text(
+                'By continuing, you agree to our Terms & Privacy Policy.',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
           ),
-        );
-      },
+        ),
+      ),
+    );
+  }
+
+  void _showUnavailable(BuildContext context, String provider) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$provider sign-in is not available in this demo.'),
+      ),
     );
   }
 }
 
-class _LanguageDropdown extends StatelessWidget {
-  const _LanguageDropdown();
+class _SocialButton extends StatelessWidget {
+  const _SocialButton({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final items = [
-      ('en', '🇺🇸 English'),
-      ('vi', '🇻🇳 Tiếng Việt'),
-      ('ja', '🇯🇵 日本語'),
-      ('th', '🇹🇭 ไทย'),
-    ];
-
-    return BlocBuilder<LocaleCubit, Locale>(
-      builder: (context, locale) {
-        return Padding(
-          padding: const EdgeInsets.only(right: 8),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: locale.languageCode,
-              borderRadius: BorderRadius.circular(12),
-              icon: const Icon(Icons.keyboard_arrow_down),
-              onChanged: (value) {
-                if (value != null) {
-                  context.read<LocaleCubit>().change(value);
-                }
-              },
-              items: items.map((item) {
-                return DropdownMenuItem(value: item.$1, child: Text(item.$2));
-              }).toList(),
-            ),
-          ),
-        );
-      },
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        minimumSize: const Size(0, 44),
+      ),
+      child: Text(label),
     );
   }
 }

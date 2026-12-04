@@ -256,12 +256,9 @@ class AuthCubit extends Cubit<AuthState> {
         dateOfBirth: dob,
       );
 
+      // Registration is complete. Navigate directly to Home.
       emit(
-        state.copyWith(
-          step: AuthStep.welcome,
-          isLoading: false,
-          member: member,
-        ),
+        state.copyWith(isLoading: false, isAuthenticated: true, member: member),
       );
     } catch (_) {
       emit(
