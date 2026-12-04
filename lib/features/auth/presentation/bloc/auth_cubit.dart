@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
 import 'package:jdonuts/features/auth/domain/validators/auth_validators.dart';
@@ -258,9 +259,26 @@ class AuthCubit extends Cubit<AuthState> {
 
       // Registration is complete. Navigate directly to Home.
       emit(
-        state.copyWith(isLoading: false, isAuthenticated: true, member: member),
+        state.copyWith(
+          step: AuthStep.welcome,
+          isLoading: false,
+          isAuthenticated: false,
+          member: member,
+        ),
       );
-    } catch (_) {
+    } on StateError catch (error) {
+      if (error.message.contains('already registered')) {
+        emit(
+          state.copyWith(
+            isLoading: false,
+            generalError:
+                'This phone number is already registered. '
+                'Please go back and log in with this number.',
+          ),
+        );
+        return;
+      }
+
       emit(
         state.copyWith(
           isLoading: false,
@@ -302,6 +320,30 @@ class AuthCubit extends Cubit<AuthState> {
 
     emit(
       state.copyWith(step: previousStep, isLoading: false, generalError: ''),
+    );
+  }
+
+  void switchToLogin() {
+    _resendTimer?.cancel();
+
+    emit(
+      state.copyWith(
+        mode: AuthMode.login,
+        step: AuthStep.phone,
+        isLoading: false,
+        isAuthenticated: false,
+        otp: '',
+        otpError: '',
+        otpAttempts: 0,
+        isOtpLocked: false,
+        resendSeconds: 0,
+        phoneError: '',
+        dateOfBirthError: '',
+        firstNameError: '',
+        lastNameError: '',
+        generalError: '',
+        showRegisterPrompt: false,
+      ),
     );
   }
 
