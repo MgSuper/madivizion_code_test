@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jdonuts/features/home/data/repositories/home_repository.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_event.dart';
@@ -23,9 +24,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   final HomeRepository _repository;
   final Connectivity _connectivity;
+
   late final StreamSubscription<List<ConnectivityResult>>
   _connectivitySubscription;
+
   bool _isOffline = true;
+
+  // Development-only delay so the initial skeleton is easy to preview.
+  static const Duration _debugSkeletonDelay = Duration(milliseconds: 1500);
 
   Future<void> _checkInitialConnectivity() async {
     try {
@@ -47,11 +53,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     if (isClosed) return;
 
+    final wasOffline = _isOffline;
     final isOffline = !isOnline;
+
     _isOffline = isOffline;
     add(HomeConnectivityChanged(isOffline));
 
-    if (isOnline) {
+    // Fetch data when the connection returns, not on every connectivity event.
+    if (wasOffline && isOnline) {
       add(const HomeDataRequested());
     }
   }
@@ -92,29 +101,31 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final currentState = state;
 
     if (currentState is HomeLoaded) {
+      // Keep existing content visible during refresh.
       emit(
         HomeLoaded(
           currentState.data,
-          isOffline: currentState.isOffline,
+          isOffline: _isOffline,
           isRefreshing: true,
         ),
       );
     } else {
       emit(const HomeLoading());
+
+      // Only delay the initial loading preview in debug mode.
+      if (kDebugMode) {
+        await Future<void>.delayed(_debugSkeletonDelay);
+      }
     }
 
     try {
       final data = await _repository.getHomeData();
 
-      // final latestState = state;
-      final isOffline = _isOffline;
-
-      emit(HomeLoaded(data, isOffline: isOffline));
+      emit(HomeLoaded(data, isOffline: _isOffline));
     } catch (error) {
-      final latestState = state;
-
-      if (latestState is HomeLoaded) {
-        emit(HomeLoaded(latestState.data, isOffline: latestState.isOffline));
+      if (currentState is HomeLoaded) {
+        // Restore existing content if refreshing fails.
+        emit(HomeLoaded(currentState.data, isOffline: _isOffline));
       } else {
         emit(HomeError(error.toString()));
       }

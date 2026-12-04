@@ -36,12 +36,15 @@ void main() {
     expect(find.text('Dark'), findsOneWidget);
   });
 
-  testWidgets('tap vietnamese language works', (tester) async {
+  testWidgets('tap Myanmar language changes locale', (tester) async {
     await tester.pumpWidget(buildTestable());
 
-    await tester.tap(find.text('Tiếng Việt'));
+    await tester.tap(find.text('မြန်မာ'));
     await tester.pump();
 
-    expect(find.text('Tiếng Việt'), findsOneWidget);
+    final context = tester.element(find.byType(SettingsPage));
+    final locale = context.read<LocaleCubit>().state;
+
+    expect(locale.languageCode, 'my');
   });
 }

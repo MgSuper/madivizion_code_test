@@ -61,7 +61,7 @@ class HomeBottomNavigation extends StatelessWidget {
                       duration: const Duration(milliseconds: 200),
                       height: 48,
                       padding: EdgeInsets.symmetric(
-                        horizontal: isSelected ? 12 : 8,
+                        horizontal: isSelected ? 8 : 8,
                       ),
                       decoration: BoxDecoration(
                         color: isSelected ? _activeColor : Colors.transparent,
@@ -74,14 +74,14 @@ class HomeBottomNavigation extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(_icons[index], size: 21, color: Colors.white),
+                          Icon(_icons[index], size: 20, color: Colors.white),
                           if (isSelected) ...[
-                            const SizedBox(width: 5),
+                            const SizedBox(width: 4),
                             Text(
                               _labels[index],
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 12,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

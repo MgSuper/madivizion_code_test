@@ -9,11 +9,11 @@ import 'package:jdonuts/features/home/presentation/bloc/home_bloc.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_event.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_state.dart';
 import 'package:jdonuts/features/home/presentation/widgets/home_banner_carousel.dart';
-import 'package:jdonuts/features/home/presentation/widgets/home_bottom_navigation.dart';
 import 'package:jdonuts/features/home/presentation/widgets/home_offline_banner.dart';
 import 'package:jdonuts/features/home/presentation/widgets/home_pinned_header.dart';
 import 'package:jdonuts/features/home/presentation/widgets/home_product_section.dart';
 import 'package:jdonuts/features/home/presentation/widgets/home_shop_section.dart';
+import 'package:jdonuts/features/home/presentation/widgets/home_skeleton.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,24 +23,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final int _selectedIndex = 0;
-
-  void _onNavigationSelected(int index) {
-    if (index == 4) {
-      context.push('/settings');
-      return;
-    }
-
-    if (index != 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Coming soon'),
-          duration: Duration(seconds: 1),
-        ),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -50,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: BlocBuilder<HomeBloc, HomeState>(
           builder: (context, state) {
             if (state is HomeLoading || state is HomeInitial) {
-              return const Center(child: CircularProgressIndicator());
+              return const HomeSkeleton();
             }
 
             if (state is HomeError) {
@@ -187,10 +169,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
             return const SizedBox.shrink();
           },
-        ),
-        bottomNavigationBar: HomeBottomNavigation(
-          selectedIndex: _selectedIndex,
-          onItemSelected: _onNavigationSelected,
         ),
       ),
     );

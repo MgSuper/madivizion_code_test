@@ -1,20 +1,20 @@
 import 'package:drift/drift.dart' as drift;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:jdonuts/core/database/app_database.dart' as db;
 import 'package:jdonuts/features/auth/domain/entities/member.dart';
 
 import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({
     required db.AppDatabase database,
-    required SharedPreferences preferences,
+    required FlutterSecureStorage secureStorage,
   }) : _database = database,
-       _preferences = preferences;
+       _secureStorage = secureStorage;
 
   final db.AppDatabase _database;
-  final SharedPreferences _preferences;
+  final FlutterSecureStorage _secureStorage;
 
   static const demoOtp = '123456';
   static const _sessionKey = 'auth_phone';
@@ -63,7 +63,7 @@ class FakeAuthRepository implements AuthRepository {
 
     if (member == null) return null;
 
-    await _preferences.setString(_sessionKey, member.phone);
+    await _secureStorage.write(key: _sessionKey, value: member.phone);
 
     return member;
   }
@@ -105,26 +105,24 @@ class FakeAuthRepository implements AuthRepository {
       throw StateError('Unable to load the registered member.');
     }
 
-    await _preferences.setString(_sessionKey, member.phone);
+    await _secureStorage.write(key: _sessionKey, value: member.phone);
 
     return member;
   }
 
   @override
   Future<Member?> getCurrentMember() async {
-    final phone = _preferences.getString(_sessionKey);
+    final phone = await _secureStorage.read(key: _sessionKey);
 
     if (phone == null) {
       return null;
     }
 
-    final member = await _findMember(phone);
-
-    return member;
+    return _findMember(phone);
   }
 
   @override
   Future<void> logout() async {
-    await _preferences.remove(_sessionKey);
+    await _secureStorage.delete(key: _sessionKey);
   }
 }

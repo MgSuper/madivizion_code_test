@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jdonuts/app/navigation/app_navigation_shell.dart';
+import 'package:jdonuts/app/navigation/coming_soon_screen.dart';
 import 'package:jdonuts/app/routes/app_routes.dart';
 import 'package:jdonuts/core/database/app_database.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
@@ -11,59 +13,104 @@ import 'package:jdonuts/features/auth/presentation/screens/auth_flow_screen.dart
 import 'package:jdonuts/features/home/presentation/screens/home_screen.dart';
 import 'package:jdonuts/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:jdonuts/features/product/presentation/product_detail_screen.dart';
+import 'package:jdonuts/features/rewards/presentation/screens/rewards_screen.dart';
 import 'package:jdonuts/features/settings/presentation/screens/settings_screen.dart';
 
 class AppRouter {
   static GoRouter createRouter({required String initialLocation}) {
     return GoRouter(
       initialLocation: initialLocation,
-      routes: <RouteBase>[
+      routes: [
         GoRoute(
           path: AppRoutes.onboarding,
-          pageBuilder: (context, state) =>
-              const MaterialPage(child: OnboardingScreen()),
+          builder: (context, state) => const OnboardingScreen(),
         ),
         GoRoute(
           path: AppRoutes.auth,
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             final mode = state.pathParameters['mode'] == 'register'
                 ? AuthMode.register
                 : AuthMode.login;
 
-            return MaterialPage(
-              child: BlocProvider(
-                create: (_) => AuthCubit(sl<AuthRepository>())..start(mode),
-                child: const AuthFlowScreen(),
-              ),
+            return BlocProvider(
+              create: (_) => AuthCubit(sl<AuthRepository>())..start(mode),
+              child: const AuthFlowScreen(),
             );
           },
         ),
-        GoRoute(
-          path: AppRoutes.home,
-          pageBuilder: (context, state) =>
-              const MaterialPage(child: HomeScreen()),
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, navigationShell) {
+            return AppNavigationShell(navigationShell: navigationShell);
+          },
+          branches: [
+            // Tab 1: Home
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.home,
+                  builder: (context, state) => const HomeScreen(),
+                ),
+              ],
+            ),
+
+            // Tab 2: Rewards
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.rewards,
+                  builder: (context, state) => const RewardsScreen(),
+                ),
+              ],
+            ),
+
+            // Tab 3: Profile
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.profile,
+                  builder: (context, state) =>
+                      const ComingSoonScreen(title: 'Profile'),
+                ),
+              ],
+            ),
+
+            // Tab 4: Wallet
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.wallet,
+                  builder: (context, state) =>
+                      const ComingSoonScreen(title: 'Wallet'),
+                ),
+              ],
+            ),
+
+            // Tab 5: Settings
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.settings,
+                  builder: (context, state) => const SettingsPage(),
+                ),
+              ],
+            ),
+          ],
         ),
 
+        // Product detail stays outside the five-tab navigation.
         GoRoute(
           path: '${AppRoutes.product}/:id',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             final product = state.extra as Product?;
 
             if (product == null) {
-              return const MaterialPage(
-                child: Scaffold(
-                  body: Center(child: Text('Product information unavailable')),
-                ),
+              return const Scaffold(
+                body: Center(child: Text('Product information unavailable')),
               );
             }
 
-            return MaterialPage(child: ProductDetailScreen(product: product));
+            return ProductDetailScreen(product: product);
           },
-        ),
-        GoRoute(
-          path: AppRoutes.settings,
-          pageBuilder: (context, state) =>
-              const MaterialPage(child: SettingsPage()),
         ),
       ],
       errorBuilder: (context, state) => _ErrorScreen(error: state.error),

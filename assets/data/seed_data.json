@@ -197,7 +197,7 @@
       "currentProgress": 4,
       "targetProgress": 4,
       "rewardPoints": 100,
-      "imageAsset": "assets/images/products/donut_8.jpg",
+      "imageAsset": "assets/images/rewards/donut.jpeg",
       "sortOrder": 1
     },
     {
@@ -208,7 +208,7 @@
       "currentProgress": 1,
       "targetProgress": 4,
       "rewardPoints": 100,
-      "imageAsset": "assets/images/products/donut_8.jpg",
+      "imageAsset": "assets/images/rewards/donut.jpeg",
       "sortOrder": 2
     },
     {
@@ -219,7 +219,7 @@
       "currentProgress": 9,
       "targetProgress": 12,
       "rewardPoints": 100,
-      "imageAsset": "assets/images/products/donut_4.jpg",
+      "imageAsset": "assets/images/rewards/americano.jpeg",
       "sortOrder": 3
     }
   ]

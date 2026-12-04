@@ -1,5 +1,7 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:jdonuts/app/localization/locale_cubit.dart';
+import 'package:jdonuts/app/navigation/navigation_cubit.dart';
 import 'package:jdonuts/app/theme/theme_cubit.dart';
 import 'package:jdonuts/core/config/app_config.dart';
 import 'package:jdonuts/core/database/app_database.dart';
@@ -37,13 +39,19 @@ Future<void> setupLocator(AppConfig config) async {
   final preferences = await SharedPreferences.getInstance();
   sl.registerSingleton<SharedPreferences>(preferences);
 
+  sl.registerLazySingleton<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(),
+  );
+
   // Authentication
   sl.registerLazySingleton<AuthRepository>(
     () => FakeAuthRepository(
       database: sl<AppDatabase>(),
-      preferences: sl<SharedPreferences>(),
+      secureStorage: sl<FlutterSecureStorage>(),
     ),
   );
+
+  sl.registerFactory<NavigationCubit>(NavigationCubit.new);
 
   // Rewards
   sl.registerLazySingleton<RewardsRepository>(

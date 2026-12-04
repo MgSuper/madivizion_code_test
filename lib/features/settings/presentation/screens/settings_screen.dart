@@ -1,11 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jdonuts/app/localization/locale_cubit.dart';
+import 'package:jdonuts/app/routes/app_routes.dart';
 import 'package:jdonuts/app/theme/theme_cubit.dart';
+import 'package:jdonuts/core/di/service_locator.dart';
 import 'package:jdonuts/core/extensions/l10n.dart';
+import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
+
+  Future<void> _logout(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Log out?'),
+        content: const Text(
+          'Are you sure you want to log out of your account?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Log Out', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+
+    try {
+      await sl<AuthRepository>().logout();
+
+      if (!context.mounted) return;
+
+      context.go(AppRoutes.auth.replaceFirst(':mode', 'login'));
+    } catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to log out. Please try again.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +59,12 @@ class SettingsPage extends StatelessWidget {
         ),
         elevation: 0,
         backgroundColor: Colors.transparent,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout_rounded, color: Colors.red),
+            onPressed: () => _logout(context),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -43,9 +91,7 @@ class LanguageSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final languages = [
       {'name': 'English', 'code': 'en', 'flag': '🇺🇸'},
-      {'name': 'Tiếng Việt', 'code': 'vi', 'flag': '🇻🇳'},
-      {'name': '日本語', 'code': 'ja', 'flag': '🇯🇵'},
-      {'name': 'ไทย', 'code': 'th', 'flag': '🇹🇭'},
+      {'name': 'မြန်မာ', 'code': 'my', 'flag': '🇲🇲'},
     ];
 
     return BlocBuilder<LocaleCubit, Locale>(

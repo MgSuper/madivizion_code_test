@@ -18,6 +18,14 @@ void main() {
     test('rejects invalid phone number', () {
       expect(AuthValidators.validatePhone('123456'), isNotNull);
     });
+
+    test('accepts phone number with Myanmar country code', () {
+      expect(AuthValidators.validatePhone('+959254135592'), isNull);
+    });
+
+    test('rejects empty phone number', () {
+      expect(AuthValidators.validatePhone(''), 'Enter a valid phone number.');
+    });
   });
 
   group('Name validation', () {
@@ -43,6 +51,18 @@ void main() {
 
     test('rejects names longer than 50 characters', () {
       expect(AuthValidators.validateName('A' * 51), isNotNull);
+    });
+
+    test('trims whitespace when validating name', () {
+      expect(AuthValidators.validateName('  John  '), isNull);
+    });
+
+    test('rejects special characters in name', () {
+      expect(AuthValidators.validateName('John@'), isNotNull);
+    });
+
+    test('accepts name with exactly 50 characters', () {
+      expect(AuthValidators.validateName('A' * 50), isNull);
     });
   });
 
@@ -87,6 +107,18 @@ void main() {
     test('rejects February 29 in a non-leap year', () {
       expect(
         AuthValidators.validateDateOfBirth(2001, 2, 29, today: today),
+        isNotNull,
+      );
+    });
+
+    test('rejects someone one day before turning 13', () {
+      expect(
+        AuthValidators.validateDateOfBirth(
+          2013,
+          12,
+          5,
+          today: DateTime(2026, 12, 4),
+        ),
         isNotNull,
       );
     });
