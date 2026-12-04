@@ -114,9 +114,13 @@ class FakeAuthRepository implements AuthRepository {
   Future<Member?> getCurrentMember() async {
     final phone = _preferences.getString(_sessionKey);
 
-    if (phone == null) return null;
+    if (phone == null) {
+      return null;
+    }
 
-    return _findMember(phone);
+    final member = await _findMember(phone);
+
+    return member;
   }
 
   @override

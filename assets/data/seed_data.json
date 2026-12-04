@@ -1,0 +1,226 @@
+{
+  "products": [
+    {
+      "id": "p_coconut",
+      "productCode": "JD022123",
+      "name": "Coconut Donut",
+      "description": "Enjoy our scrumptious coconut donut, topped with delicious coconut flakes.",
+      "price": 3200,
+      "category": "Classic",
+      "imageAsset": "assets/images/products/donut_8.jpg",
+      "isAvailable": true,
+      "isNew": true,
+      "discountPercent": null,
+      "sortOrder": 1
+    },
+    {
+      "id": "p_chocolate",
+      "productCode": "JD022124",
+      "name": "Chocolate Donut",
+      "description": "A soft donut covered with rich chocolate glaze.",
+      "price": 3500,
+      "category": "Popular",
+      "imageAsset": "assets/images/products/donut_3.jpg",
+      "isAvailable": true,
+      "isNew": false,
+      "discountPercent": 10,
+      "sortOrder": 2
+    },
+    {
+      "id": "p_strawberry",
+      "productCode": "JD022125",
+      "name": "Strawberry Donut",
+      "description": "A sweet donut with a delightful strawberry topping.",
+      "price": 3500,
+      "category": "Seasonal",
+      "imageAsset": "assets/images/products/donut_5.jpg",
+      "isAvailable": true,
+      "isNew": true,
+      "discountPercent": null,
+      "sortOrder": 3
+    },
+    {
+      "id": "p_sugar",
+      "productCode": "JD022126",
+      "name": "Sugar Donut",
+      "description": "A classic fluffy donut coated with fine sugar.",
+      "price": 2500,
+      "category": "Classic",
+      "imageAsset": "assets/images/products/donut_1.jpg",
+      "isAvailable": true,
+      "isNew": false,
+      "discountPercent": null,
+      "sortOrder": 4
+    },
+    {
+      "id": "p_matcha",
+      "productCode": "JD022127",
+      "name": "Matcha Donut",
+      "description": "A soft donut with smooth matcha-flavoured glaze.",
+      "price": 3800,
+      "category": "Seasonal",
+      "imageAsset": "assets/images/products/donut_7.jpg",
+      "isAvailable": true,
+      "isNew": true,
+      "discountPercent": 15,
+      "sortOrder": 5
+    },
+    {
+      "id": "p_blueberry",
+      "productCode": "JD022128",
+      "name": "Blueberry Donut",
+      "description": "A fruity donut with a sweet blueberry topping.",
+      "price": 3600,
+      "category": "Popular",
+      "imageAsset": "assets/images/products/donut_6.jpg",
+      "isAvailable": true,
+      "isNew": false,
+      "discountPercent": null,
+      "sortOrder": 6
+    },
+    {
+      "id": "p_vanilla",
+      "productCode": "JD022129",
+      "name": "Vanilla Donut",
+      "description": "A light and fluffy donut with vanilla glaze.",
+      "price": 3000,
+      "category": "Classic",
+      "imageAsset": "assets/images/products/donut_4.jpg",
+      "isAvailable": true,
+      "isNew": false,
+      "discountPercent": null,
+      "sortOrder": 7
+    },
+    {
+      "id": "p_caramel",
+      "productCode": "JD022130",
+      "name": "Caramel Donut",
+      "description": "A delicious donut finished with a smooth caramel topping.",
+      "price": 3800,
+      "category": "Popular",
+      "imageAsset": "assets/images/products/donut_2.jpg",
+      "isAvailable": true,
+      "isNew": false,
+      "discountPercent": 5,
+      "sortOrder": 8
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner_1",
+      "title": "Sweet moments",
+      "subtitle": "Make every day sweeter",
+      "imageAsset": "assets/images/banners/banner_1.jpg",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "banner_2",
+      "title": "Special treats",
+      "subtitle": "Discover your favourites",
+      "imageAsset": "assets/images/banners/banner_2.jpg",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "banner_3",
+      "title": "More rewards",
+      "subtitle": "Enjoy every bite",
+      "imageAsset": "assets/images/banners/banner_3.jpg",
+      "sortOrder": 3,
+      "isActive": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "seasonal",
+      "title": "Seasonal specials",
+      "type": "seasonal",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "popular",
+      "title": "Popular",
+      "type": "popular",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "order_again",
+      "title": "Order again",
+      "type": "order_again",
+      "sortOrder": 3,
+      "isActive": true
+    }
+  ],
+  "shops": [
+    {
+      "id": "shop_1",
+      "name": "J'Donuts Downtown",
+      "address": "Downtown",
+      "imageAsset": "assets/images/shops/shop_1.jpg",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "shop_2",
+      "name": "J'Donuts City Mall",
+      "address": "City Mall",
+      "imageAsset": "assets/images/shops/shop_2.jpg",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "shop_3",
+      "name": "J'Donuts Riverside",
+      "address": "Riverside",
+      "imageAsset": "assets/images/shops/shop_3.jpg",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "shop_4",
+      "name": "J'Donuts Central",
+      "address": "Central",
+      "imageAsset": "assets/images/shops/shop_4.jpg",
+      "sortOrder": 4,
+      "isActive": true
+    }
+  ],
+  "rewardsChallenges": [
+    {
+      "id": "challenge_coco_1",
+      "title": "Eat 4 Coco donuts",
+      "description": "Enjoy four delicious Coco donuts",
+      "type": "donut",
+      "currentProgress": 4,
+      "targetProgress": 4,
+      "rewardPoints": 100,
+      "imageAsset": "assets/images/products/donut_8.jpg",
+      "sortOrder": 1
+    },
+    {
+      "id": "challenge_coco_2",
+      "title": "Eat 4 Coco donuts",
+      "description": "Enjoy four delicious Coco donuts",
+      "type": "donut",
+      "currentProgress": 1,
+      "targetProgress": 4,
+      "rewardPoints": 100,
+      "imageAsset": "assets/images/products/donut_8.jpg",
+      "sortOrder": 2
+    },
+    {
+      "id": "challenge_americano",
+      "title": "Drink 12 cups americano",
+      "description": "Enjoy your favourite americano",
+      "type": "coffee",
+      "currentProgress": 9,
+      "targetProgress": 12,
+      "rewardPoints": 100,
+      "imageAsset": "assets/images/products/donut_4.jpg",
+      "sortOrder": 3
+    }
+  ]
+}

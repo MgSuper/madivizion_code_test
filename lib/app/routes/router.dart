@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jdonuts/app/routes/app_routes.dart';
+import 'package:jdonuts/core/database/app_database.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
 import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/screens/auth_flow_screen.dart';
-import 'package:jdonuts/features/home/presentation/home_screen.dart';
+import 'package:jdonuts/features/home/presentation/screens/home_screen.dart';
 import 'package:jdonuts/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:jdonuts/features/product/presentation/product_detail_screen.dart';
 import 'package:jdonuts/features/settings/presentation/screens/settings_screen.dart';
 
 class AppRouter {
-  static GoRouter createRouter({required bool showOnboardingFirst}) {
+  static GoRouter createRouter({required String initialLocation}) {
     return GoRouter(
-      initialLocation: showOnboardingFirst
-          ? AppRoutes.onboarding
-          : AppRoutes.home,
+      initialLocation: initialLocation,
       routes: <RouteBase>[
         GoRoute(
           path: AppRoutes.onboarding,
@@ -42,6 +42,23 @@ class AppRouter {
           path: AppRoutes.home,
           pageBuilder: (context, state) =>
               const MaterialPage(child: HomeScreen()),
+        ),
+
+        GoRoute(
+          path: '${AppRoutes.product}/:id',
+          pageBuilder: (context, state) {
+            final product = state.extra as Product?;
+
+            if (product == null) {
+              return const MaterialPage(
+                child: Scaffold(
+                  body: Center(child: Text('Product information unavailable')),
+                ),
+              );
+            }
+
+            return MaterialPage(child: ProductDetailScreen(product: product));
+          },
         ),
         GoRoute(
           path: AppRoutes.settings,

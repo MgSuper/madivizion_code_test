@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
 import 'package:jdonuts/features/auth/domain/validators/auth_validators.dart';

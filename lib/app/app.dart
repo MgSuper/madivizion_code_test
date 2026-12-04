@@ -9,17 +9,35 @@ import 'package:jdonuts/core/config/app_config.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
 import 'package:jdonuts/l10n/generated/app_localizations.dart';
 
-class App extends StatelessWidget {
-  const App({super.key, required this.showOnboardingFirst});
+class App extends StatefulWidget {
+  const App({super.key, required this.initialLocation});
 
-  final bool showOnboardingFirst;
+  final String initialLocation;
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _router = AppRouter.createRouter(initialLocation: widget.initialLocation);
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final config = sl<AppConfig>();
-    final GoRouter router = AppRouter.createRouter(
-      showOnboardingFirst: showOnboardingFirst,
-    );
+
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: sl<ThemeCubit>()),
@@ -29,22 +47,17 @@ class App extends StatelessWidget {
         builder: (context, mode) {
           return BlocBuilder<LocaleCubit, Locale>(
             builder: (context, locale) {
-              final Widget child = MaterialApp.router(
+              return MaterialApp.router(
                 title: config.appName,
                 debugShowCheckedModeBanner: false,
-                routerConfig: router,
+                routerConfig: _router,
                 theme: AppTheme.light,
                 darkTheme: AppTheme.dark,
                 themeMode: mode,
                 locale: locale,
                 supportedLocales: AppLocalizations.supportedLocales,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
-                builder: (context, child) {
-                  return child!;
-                },
               );
-
-              return child;
             },
           );
         },
