@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.trl.startup_launch"
+    namespace = "com.trl.jdonut"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.trl.startup_launch"
+        applicationId = "com.trl.jdonut"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

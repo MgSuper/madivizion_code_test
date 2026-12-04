@@ -1,16 +1,34 @@
 import 'package:get_it/get_it.dart';
-import 'package:startup_launch/app/localization/locale_cubit.dart';
-import 'package:startup_launch/app/theme/theme_cubit.dart';
-import 'package:startup_launch/core/config/app_config.dart';
-import 'package:startup_launch/core/network/api_client.dart';
-import 'package:startup_launch/core/network/dio_factory.dart';
-import 'package:startup_launch/features/onboarding/data/onboarding_storage.dart';
+import 'package:jdonuts/app/localization/locale_cubit.dart';
+import 'package:jdonuts/app/theme/theme_cubit.dart';
+import 'package:jdonuts/core/config/app_config.dart';
+import 'package:jdonuts/core/database/app_database.dart';
+import 'package:jdonuts/core/network/api_client.dart';
+import 'package:jdonuts/core/network/dio_factory.dart';
+import 'package:jdonuts/features/auth/data/repositories/fake_auth_repository.dart';
+import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
+import 'package:jdonuts/features/onboarding/data/onboarding_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 
 Future<void> setupLocator(AppConfig config) async {
   // 1. Config first
   sl.registerSingleton<AppConfig>(config);
+
+  // Local database and preferences
+  sl.registerLazySingleton<AppDatabase>(AppDatabase.new);
+
+  final preferences = await SharedPreferences.getInstance();
+  sl.registerSingleton<SharedPreferences>(preferences);
+
+  // Authentication
+  sl.registerLazySingleton<AuthRepository>(
+    () => FakeAuthRepository(
+      database: sl<AppDatabase>(),
+      preferences: sl<SharedPreferences>(),
+    ),
+  );
 
   // 2. Network layer
   final dio = DioFactory.create();

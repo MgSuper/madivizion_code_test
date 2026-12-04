@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:startup_launch/app/localization/locale_cubit.dart';
-import 'package:startup_launch/app/routes/router.dart';
-import 'package:startup_launch/app/theme/theme_cubit.dart';
-import 'package:startup_launch/core/di/service_locator.dart';
-import 'package:startup_launch/features/onboarding/data/onboarding_storage.dart';
-import 'package:startup_launch/l10n/generated/app_localizations.dart';
+import 'package:jdonuts/app/localization/locale_cubit.dart';
+import 'package:jdonuts/app/routes/router.dart';
+import 'package:jdonuts/app/theme/theme_cubit.dart';
+import 'package:jdonuts/core/di/service_locator.dart';
+import 'package:jdonuts/features/onboarding/data/onboarding_storage.dart';
+import 'package:jdonuts/l10n/generated/app_localizations.dart';
 
 class FakeOnboardingStorage implements OnboardingStorage {
   @override

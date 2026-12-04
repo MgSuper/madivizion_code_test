@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:startup_launch/core/extensions/l10n.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jdonuts/app/localization/locale_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:startup_launch/app/localization/locale_cubit.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

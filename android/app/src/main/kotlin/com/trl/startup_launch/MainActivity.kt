@@ -1,4 +1,4 @@
-package com.trl.startup_launch
+package com.trl.jdonut
 
 import io.flutter.embedding.android.FlutterActivity
 
