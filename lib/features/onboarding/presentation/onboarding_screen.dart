@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jdonuts/app/localization/locale_cubit.dart';
 import 'package:jdonuts/app/theme/app_colors.dart';
 import 'package:jdonuts/app/theme/app_spacing.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -15,26 +19,31 @@ class OnboardingScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
+      appBar: AppBar(actions: [const _LanguageDropdown()]),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.pageHorizontal),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.pageHorizontal,
+            vertical: AppSpacing.lg,
+          ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Spacer(flex: 2),
+              const SizedBox(height: AppSpacing.md),
               Container(
-                width: 190,
-                height: 190,
+                width: 160,
+                height: 160,
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
-                  child: Text('🍩', style: TextStyle(fontSize: 100)),
+                  child: Text('🍩', style: TextStyle(fontSize: 85)),
                 ),
               ),
               const SizedBox(height: AppSpacing.xxl),
               Text(
-                'Round food for every mood',
+                context.l10n.roundFoodForEveryMood,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -42,19 +51,19 @@ class OnboardingScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Your favorite J’Donuts treats are just a few taps away.',
+                context.l10n.favoriteTreatsDescription,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   height: 1.5,
                 ),
               ),
-              const Spacer(flex: 3),
+              const SizedBox(height: AppSpacing.xl),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: () => _openAuth(context, 'register'),
-                  child: const Text('Let’s get started'),
+                  child: Text(context.l10n.letsGetStarted),
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -62,12 +71,12 @@ class OnboardingScreen extends StatelessWidget {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: () => _openAuth(context, 'login'),
-                  child: const Text('Log in'),
+                  child: Text(context.l10n.logIn),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'Or continue with',
+                context.l10n.orContinueWith,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -77,17 +86,17 @@ class OnboardingScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _SocialButton(
-                    label: 'Google',
+                    icon: FontAwesomeIcons.google,
                     onPressed: () => _showUnavailable(context, 'Google'),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   _SocialButton(
-                    label: 'Apple',
+                    icon: FontAwesomeIcons.apple,
                     onPressed: () => _showUnavailable(context, 'Apple'),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   _SocialButton(
-                    label: 'Facebook',
+                    icon: FontAwesomeIcons.facebook,
                     onPressed: () => _showUnavailable(context, 'Facebook'),
                   ),
                 ],
@@ -118,20 +127,59 @@ class OnboardingScreen extends StatelessWidget {
 }
 
 class _SocialButton extends StatelessWidget {
-  const _SocialButton({required this.label, required this.onPressed});
+  const _SocialButton({required this.icon, required this.onPressed});
 
-  final String label;
+  final FaIconData icon;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        minimumSize: const Size(0, 44),
+    return SizedBox(
+      width: 56,
+      height: 48,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          side: BorderSide(color: Theme.of(context).dividerColor),
+        ),
+        child: FaIcon(icon, size: 20),
       ),
-      child: Text(label),
+    );
+  }
+}
+
+class _LanguageDropdown extends StatelessWidget {
+  const _LanguageDropdown();
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [('en', '🇺🇸 English'), ('my', '🇲🇲 မြန်မာ')];
+
+    return BlocBuilder<LocaleCubit, Locale>(
+      builder: (context, locale) {
+        return Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: locale.languageCode,
+              borderRadius: BorderRadius.circular(12),
+              icon: const Icon(Icons.keyboard_arrow_down),
+              onChanged: (value) {
+                if (value != null) {
+                  context.read<LocaleCubit>().change(value);
+                }
+              },
+              items: items.map((item) {
+                return DropdownMenuItem(value: item.$1, child: Text(item.$2));
+              }).toList(),
+            ),
+          ),
+        );
+      },
     );
   }
 }

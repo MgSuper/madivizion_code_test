@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class HomeBottomNavigation extends StatelessWidget {
   const HomeBottomNavigation({
@@ -21,16 +22,15 @@ class HomeBottomNavigation extends StatelessWidget {
     Icons.settings_outlined,
   ];
 
-  static const List<String> _labels = [
-    'Home',
-    'Rewards',
-    'Profile',
-    'Wallet',
-    'Settings',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final labels = [
+      context.l10n.homeTitle,
+      context.l10n.rewards,
+      context.l10n.profile,
+      context.l10n.wallet,
+      context.l10n.settings,
+    ];
     return Container(
       color: Colors.transparent,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -78,7 +78,7 @@ class HomeBottomNavigation extends StatelessWidget {
                           if (isSelected) ...[
                             const SizedBox(width: 4),
                             Text(
-                              _labels[index],
+                              labels[index],
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11,

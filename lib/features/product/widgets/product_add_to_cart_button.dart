@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class ProductAddToCartButton extends StatelessWidget {
   const ProductAddToCartButton({
@@ -32,9 +33,9 @@ class ProductAddToCartButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
-                'ADD TO CART',
-                style: TextStyle(
+              Text(
+                context.l10n.addToCart,
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.2,

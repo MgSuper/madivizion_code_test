@@ -1,0 +1,354 @@
+{
+  "@@locale": "my",
+  "appName": "J'Donuts",
+  "@appName": {
+    "description": "The name of the application"
+  },
+  "homeTitle": "ပင်မ",
+  "@homeTitle": {
+    "description": "Title for the home screen"
+  },
+  "settings": "ဆက်တင်",
+  "@settings": {
+    "description": "Title for the settings screen"
+  },
+  "changeLanguage": "ဘာသာစကားပြောင်းရန်",
+  "@changeLanguage": {
+    "description": "Label for the language selection option"
+  },
+  "appearance": "အသွင်အပြင်",
+  "@appearance": {
+    "description": "Label for the theme selection option"
+  },
+  "light": "အလင်းရောင်",
+  "@light": {
+    "description": "Label for the light theme selection option"
+  },
+  "dark": "အမှောင်",
+  "@dark": {
+    "description": "Label for the dark theme selection option"
+  },
+  "auto": "အလိုအလျောက်",
+  "@auto": {
+    "description": "Label for the auto theme selection option"
+  },
+  "next": "ရှေ့သို့",
+  "@next": {
+    "description": "Label for onboarding next"
+  },
+  "getStarted": "စတင်လိုက်ကြရအောင်",
+  "@getStarted": {
+    "description": "Label for onboarding getStarted"
+  },
+  "birthdayQuestion": "သင့်မွေးနေ့က ဘယ်နေ့လဲ။",
+  "@birthdayQuestion": {
+    "description": "Question asking the member for their birthday"
+  },
+  "enterDateOfBirth": "သင့်မွေးသက္ကရာဇ်ကို ဖြည့်သွင်းပါ။",
+  "@enterDateOfBirth": {
+    "description": "Instruction for entering date of birth"
+  },
+  "month": "လ",
+  "@month": {
+    "description": "Month field label"
+  },
+  "selectMonth": "လကို ရွေးချယ်ပါ",
+  "@selectMonth": {
+    "description": "Hint for selecting a month"
+  },
+  "day": "ရက်",
+  "@day": {
+    "description": "Day field label"
+  },
+  "selectDay": "ရက်ကို ရွေးချယ်ပါ",
+  "@selectDay": {
+    "description": "Hint for selecting a day"
+  },
+  "year": "နှစ်",
+  "@year": {
+    "description": "Year field label"
+  },
+  "selectYear": "နှစ်ကို ရွေးချယ်ပါ",
+  "@selectYear": {
+    "description": "Hint for selecting a year"
+  },
+  "continueLabel": "ဆက်လက်လုပ်ဆောင်ရန်",
+  "@continueLabel": {
+    "description": "Label for the continue button"
+  },
+  "goToLogin": "အကောင့်ဝင်ရန်",
+  "@goToLogin": {
+    "description": "Button label for navigating to login"
+  },
+  "nameQuestion": "သင့်နာမည်က ဘယ်လိုခေါ်ပါသလဲ။",
+  "@nameQuestion": {
+    "description": "Question asking the member for their name"
+  },
+  "enterNameDescription": "သင့်ကို ခေါ်စေချင်တဲ့ နာမည်ကို ဖြည့်သွင်းပေးပါ။",
+  "@enterNameDescription": {
+    "description": "Instruction for entering the member's name"
+  },
+  "firstName": "အမည်",
+  "@firstName": {
+    "description": "First name field label"
+  },
+  "enterFirstName": "သင့်အမည်ကို ဖြည့်သွင်းပါ",
+  "@enterFirstName": {
+    "description": "Hint for the first name field"
+  },
+  "lastName": "မျိုးရိုးအမည်",
+  "@lastName": {
+    "description": "Last name field label"
+  },
+  "enterLastName": "သင့်မျိုးရိုးအမည်ကို ဖြည့်သွင်းပါ",
+  "@enterLastName": {
+    "description": "Hint for the last name field"
+  },
+  "verifyPhoneNumber": "သင့်ဖုန်းနံပါတ်ကို အတည်ပြုပါ",
+  "@verifyPhoneNumber": {
+    "description": "Title for phone number verification"
+  },
+  "verificationCodeSentTo": "ပို့ထားသော ဂဏန်း ၆ လုံးပါ အတည်ပြုကုဒ်ကို {phoneNumber} တွင် စစ်ဆေးပါ",
+  "@verificationCodeSentTo": {
+    "description": "Instruction showing where the verification code was sent",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "tooManyIncorrectAttempts": "ကုဒ်ကို အကြိမ်များစွာ မှားယွင်းစွာ ဖြည့်သွင်းထားပါသည်။ ကုဒ်အသစ်တစ်ခု ပြန်လည်တောင်းခံပါ။",
+  "@tooManyIncorrectAttempts": {
+    "description": "Error shown after too many incorrect verification attempts"
+  },
+  "verifyingCode": "ကုဒ်ကို အတည်ပြုနေပါသည်...",
+  "@verifyingCode": {
+    "description": "Loading message while verifying the code"
+  },
+  "resendCodeIn": "ကုဒ်အသစ် ပြန်တောင်းနိုင်ရန် {seconds} စောင့်ပါ",
+  "@resendCodeIn": {
+    "description": "Countdown before the verification code can be resent",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "didntReceiveCode": "အတည်ပြုကုဒ် မရရှိဘူးလား။",
+  "@didntReceiveCode": {
+    "description": "Prompt asking whether the member received the verification code"
+  },
+  "demoVerificationCode": "စမ်းသပ်ရန် အတည်ပြုကုဒ်: 123456",
+  "@demoVerificationCode": {
+    "description": "Demo verification code displayed during development"
+  },
+  "createAccount": "အကောင့်အသစ် ဖန်တီးရန်",
+  "@createAccount": {
+    "description": "Title for account registration"
+  },
+  "welcomeBack": "ပြန်လည်ကြိုဆိုပါတယ်",
+  "@welcomeBack": {
+    "description": "Welcome message for returning members"
+  },
+  "enterPhoneToGetStarted": "စတင်အသုံးပြုရန် သင့်ဖုန်းနံပါတ်ကို ဖြည့်သွင်းပါ။",
+  "@enterPhoneToGetStarted": {
+    "description": "Instruction for entering phone number during registration"
+  },
+  "enterPhoneToContinue": "ဆက်လက်လုပ်ဆောင်ရန် သင့်ဖုန်းနံပါတ်ကို ဖြည့်သွင်းပါ။",
+  "@enterPhoneToContinue": {
+    "description": "Instruction for entering phone number during login"
+  },
+  "phoneNumber": "ဖုန်းနံပါတ်",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "numberNotRegistered": "ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ထားခြင်း မရှိသေးပါ။",
+  "@numberNotRegistered": {
+    "description": "Message shown when a phone number has no registered account"
+  },
+  "createAnAccount": "အကောင့်အသစ် ဖွင့်ရန်",
+  "@createAnAccount": {
+    "description": "Action to create a new account"
+  },
+  "dontHaveAccount": "အကောင့်မရှိသေးဘူးလား။",
+  "@dontHaveAccount": {
+    "description": "Prompt for members who do not have an account"
+  },
+  "signUp": "အကောင့်ဖွင့်ရန်",
+  "@signUp": {
+    "description": "Action to register a new account"
+  },
+  "welcomeToJDonuts": "J’Donuts မှ ကြိုဆိုပါတယ်!",
+  "@welcomeToJDonuts": {
+    "description": "General welcome message after registration"
+  },
+  "welcomeToJDonutsWithName": "J’Donuts မှ ကြိုဆိုပါတယ်၊ {name} ရေ!",
+  "@welcomeToJDonutsWithName": {
+    "description": "Personalized welcome message after registration",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountReadyDescription": "သင့်အကောင့်ကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။ နေ့ရက်တိုင်းကို ပိုမိုချိုမြိန်စေဖို့ အတူတူဖြတ်သန်းကြရအောင်။",
+  "@accountReadyDescription": {
+    "description": "Description displayed after successful account registration"
+  },
+  "letsExplore": "စတင်လေ့လာကြမယ်",
+  "@letsExplore": {
+    "description": "Button to start exploring the application"
+  },
+  "rewards": "ဆုများ",
+  "@rewards": {
+    "description": "Rewards navigation label"
+  },
+  "profile": "ကိုယ်ရေး",
+  "@profile": {
+    "description": "Profile navigation label"
+  },
+  "wallet": "အိတ်",
+  "@wallet": {
+    "description": "Wallet navigation label"
+  },
+  "offlineMessage": "အင်တာနက်ချိတ်ဆက်မှု မရှိပါ။ သိမ်းဆည်းထားသော အချက်အလက်များကို ပြသနေပါသည်။",
+  "@offlineMessage": {
+    "description": "Banner displayed when the application is offline"
+  },
+  "exploreNow": "ယခုပဲ လေ့လာကြည့်ပါ",
+  "@exploreNow": {
+    "description": "Button to explore available products"
+  },
+  "orderOnline": "အွန်လိုင်းမှ မှာယူရန်",
+  "@orderOnline": {
+    "description": "Button to start ordering online"
+  },
+  "nearbyShops": "အနီးအနားရှိ ဆိုင်များ",
+  "@nearbyShops": {
+    "description": "Title for nearby shop section"
+  },
+  "retry": "ထပ်မံကြိုးစားရန်",
+  "@retry": {
+    "description": "Button to retry an unsuccessful operation"
+  },
+  "seasonalSpecials": "ရာသီအလိုက် အထူးမီနူးများ",
+  "@seasonalSpecials": {
+    "description": "Title for seasonal special products section"
+  },
+  "popular": "လူကြိုက်များသော မုန့်များ 🔥",
+  "@popular": {
+    "description": "Title for popular products section"
+  },
+  "orderAgain": "ထပ်မံမှာယူရန်",
+  "@orderAgain": {
+    "description": "Title for previously ordered products section"
+  },
+  "roundFoodForEveryMood": "စိတ်ခံစားချက်တိုင်းအတွက် အဝိုင်းပုံ မုန့်လေးများ",
+  "@roundFoodForEveryMood": {
+    "description": "Home screen promotional headline"
+  },
+  "favoriteTreatsDescription": "သင်နှစ်သက်တဲ့ J’Donuts မုန့်လေးတွေကို အဆင့်အနည်းငယ်နဲ့ အလွယ်တကူ မှာယူနိုင်ပါပြီ။",
+  "@favoriteTreatsDescription": {
+    "description": "Home screen promotional description"
+  },
+  "letsGetStarted": "စတင်လိုက်ကြရအောင်",
+  "@letsGetStarted": {
+    "description": "Call to action for getting started"
+  },
+  "logIn": "အကောင့်ဝင်ရန်",
+  "@logIn": {
+    "description": "Login action label"
+  },
+  "orContinueWith": "သို့မဟုတ် အခြားနည်းလမ်းဖြင့် ဆက်လက်လုပ်ဆောင်ရန်",
+  "@orContinueWith": {
+    "description": "Label introducing alternative sign-in options"
+  },
+  "addToCart": "ခြင်းထဲသို့ ထည့်ရန်",
+  "@addToCart": {
+    "description": "Button label for adding a product to cart"
+  },
+  "whatsThis": "ဒါက ဘာလဲ။",
+  "@whatsThis": {
+    "description": "Label for additional product information"
+  },
+  "newBadge": "အသစ်",
+  "@newBadge": {
+    "description": "Badge displayed on new products"
+  },
+  "noChallengesAvailable": "လောလောဆယ် စိန်ခေါ်မှုများ မရှိသေးပါ။",
+  "@noChallengesAvailable": {
+    "description": "Empty state message when there are no rewards challenges"
+  },
+  "comingSoon": "မကြာမီလာမည်!",
+  "@comingSoon": {
+    "description": "Message for a feature that is not yet available"
+  },
+  "giftsComingSoonDescription": "စိတ်လှုပ်ရှားစရာကောင်းတဲ့ လက်ဆောင်များနှင့် ဆုလက်ဆောင်များ မကြာမီ ရောက်ရှိလာတော့မှာပါ။",
+  "@giftsComingSoonDescription": {
+    "description": "Description for the upcoming gifts and rewards section"
+  },
+  "jDonutsRewards": "J'Donuts ဆုလက်ဆောင်များ",
+  "@jDonutsRewards": {
+    "description": "Title for the loyalty rewards screen"
+  },
+  "totalPoints": "စုစုပေါင်း အမှတ်များ",
+  "@totalPoints": {
+    "description": "Label showing the member's total reward points"
+  },
+  "eatMoreEarnMore": "များများစား၊ အမှတ်များများရ",
+  "@eatMoreEarnMore": {
+    "description": "Rewards tab label for earning points"
+  },
+  "gift": "လက်ဆောင်",
+  "@gift": {
+    "description": "Rewards gift tab label"
+  },
+  "silver": "ငွေအဆင့်",
+  "@silver": {
+    "description": "Silver membership tier label"
+  },
+  "gold": "ရွှေအဆင့်",
+  "@gold": {
+    "description": "Gold membership tier label"
+  },
+  "platinum": "ပလက်တီနမ်အဆင့်",
+  "@platinum": {
+    "description": "Platinum membership tier label"
+  },
+  "currentTier": "သင် လက်ရှိရောက်ရှိနေသော အဆင့်",
+  "@currentTier": {
+    "description": "Message displayed for the member's current loyalty tier"
+  },
+  "nextTier": "သင့်ရဲ့ နောက်ထပ်အဆင့်",
+  "@nextTier": {
+    "description": "Message displayed for the next loyalty tier"
+  },
+  "upcomingTier": "မကြာမီ ဒီအဆင့်ကို ရောက်ရှိတော့မှာပါ",
+  "@upcomingTier": {
+    "description": "Message displayed for a future loyalty tier"
+  },
+  "memberInformationUnavailable": "အသင်းဝင်အချက်အလက်ကို ရယူ၍မရပါ။",
+  "@memberInformationUnavailable": {
+    "description": "Message shown when member information cannot be loaded"
+  },
+  "logoutConfirmation": "သင့်အကောင့်မှ ထွက်ရန် သေချာပါသလား။",
+  "@logoutConfirmation": {
+    "description": "Confirmation message before logging out"
+  },
+  "logoutQuestion": "အကောင့်ထွက်မည်လား။",
+  "@logoutQuestion": {
+    "description": "Title of the logout confirmation dialog"
+  },
+  "cancel": "မလုပ်တော့ပါ",
+  "@cancel": {
+    "description": "Cancel action label"
+  },
+  "logOut": "အကောင့်ထွက်ရန်",
+  "@logOut": {
+    "description": "Button label for logging out"
+  },
+  "logoutFailed": "အကောင့်မှ ထွက်၍မရပါ။ ကျေးဇူးပြု၍ ထပ်မံကြိုးစားပါ။",
+  "@logoutFailed": {
+    "description": "Error message shown when logout fails"
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:jdonuts/core/database/app_database.dart' as db;
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/product/widgets/product_quantity_selector.dart';
 
 class ProductDetailCard extends StatelessWidget {
@@ -54,9 +55,9 @@ class ProductDetailCard extends StatelessWidget {
                     color: const Color(0xFFFF8127),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Text(
-                    'New',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.newBadge,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),

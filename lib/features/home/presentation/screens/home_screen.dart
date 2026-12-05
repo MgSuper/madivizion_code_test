@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jdonuts/app/routes/app_routes.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_bloc.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_event.dart';
 import 'package:jdonuts/features/home/presentation/bloc/home_state.dart';
@@ -52,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       onPressed: () {
                         context.read<HomeBloc>().add(const HomeDataRequested());
                       },
-                      child: const Text('Retry'),
+                      child: Text(context.l10n.retry),
                     ),
                   ],
                 ),
@@ -113,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       SliverToBoxAdapter(
                         child: HomeProductSection(
-                          title: 'Seasonal specials',
+                          title: context.l10n.seasonalSpecials,
                           products: state.data.products
                               .where(
                                 (product) => product.category == 'Seasonal',
@@ -130,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       SliverToBoxAdapter(
                         child: HomeProductSection(
-                          title: 'Popular 🔥',
+                          title: context.l10n.popular,
                           products: state.data.products
                               .where((product) => product.category == 'Popular')
                               .toList(),
@@ -145,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       SliverToBoxAdapter(
                         child: HomeProductSection(
-                          title: 'Order again',
+                          title: context.l10n.orderAgain,
                           products: state.data.products
                               .where((product) => product.category == 'Classic')
                               .toList(),

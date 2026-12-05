@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jdonuts/app/theme/app_motion.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/rewards/presentation/bloc/rewards_bloc.dart';
 import 'package:jdonuts/features/rewards/presentation/bloc/rewards_event.dart';
 import 'package:jdonuts/features/rewards/presentation/bloc/rewards_state.dart';
@@ -51,8 +52,8 @@ class _RewardsView extends StatelessWidget {
             final challenges = state.data.challenges;
 
             if (member == null) {
-              return const Center(
-                child: Text('Member information not available'),
+              return Center(
+                child: Text(context.l10n.memberInformationUnavailable),
               );
             }
 

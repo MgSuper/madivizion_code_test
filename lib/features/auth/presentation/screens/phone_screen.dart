@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jdonuts/app/theme/app_spacing.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_error_text.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_primary_button.dart';
@@ -31,16 +32,16 @@ class PhoneScreen extends StatelessWidget {
     final phoneError = state.phoneError;
 
     return AuthStepLayout(
-      title: isRegister ? 'Create your account' : 'Welcome back',
+      title: isRegister ? context.l10n.createAccount : context.l10n.welcomeBack,
       description: isRegister
-          ? 'Enter your phone number to get started.'
-          : 'Enter your phone number to continue.',
+          ? context.l10n.enterPhoneToGetStarted
+          : context.l10n.enterPhoneToContinue,
       form: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Phone number',
-            style: TextStyle(fontWeight: FontWeight.w600),
+          Text(
+            context.l10n.phoneNumber,
+            style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: AppSpacing.sm),
           Container(
@@ -100,12 +101,12 @@ class PhoneScreen extends StatelessWidget {
           if (state.showRegisterPrompt) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
-              'This number is not registered yet.',
+              context.l10n.numberNotRegistered,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             TextButton(
               onPressed: state.isLoading ? null : onSignUp,
-              child: const Text('Create an account'),
+              child: Text(context.l10n.createAnAccount),
             ),
           ],
         ],
@@ -120,7 +121,7 @@ class PhoneScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AuthPrimaryButton(
-              label: 'Continue',
+              label: context.l10n.continueLabel,
               onPressed: onContinue,
               isLoading: state.isLoading,
             ),
@@ -129,10 +130,10 @@ class PhoneScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text("Don't have an account?"),
+                  Text(context.l10n.dontHaveAccount),
                   TextButton(
                     onPressed: state.isLoading ? null : onSignUp,
-                    child: const Text('Sign up'),
+                    child: Text(context.l10n.signUp),
                   ),
                 ],
               ),

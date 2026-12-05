@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class RewardsTabs extends StatelessWidget {
   const RewardsTabs({
@@ -22,8 +23,8 @@ class RewardsTabs extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _buildTab(value: 'earn', label: 'Eat more earn more'),
-          _buildTab(value: 'gift', label: 'Gift'),
+          _buildTab(value: 'earn', label: context.l10n.eatMoreEarnMore),
+          _buildTab(value: 'gift', label: context.l10n.gift),
         ],
       ),
     );

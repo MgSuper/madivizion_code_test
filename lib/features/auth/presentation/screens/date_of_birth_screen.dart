@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jdonuts/app/theme/app_spacing.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_error_text.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_primary_button.dart';
@@ -103,18 +104,21 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
     final currentYear = DateTime.now().year;
 
     return AuthStepLayout(
-      title: 'When is your birthday?',
-      description: 'Enter your date of birth.',
+      title: context.l10n.birthdayQuestion,
+      description: context.l10n.enterDateOfBirth,
       form: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Month', style: TextStyle(fontWeight: FontWeight.w600)),
+          Text(
+            context.l10n.month,
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<int>(
             initialValue: _month,
             isExpanded: true,
-            decoration: const InputDecoration(
-              hintText: 'Select month',
+            decoration: InputDecoration(
+              hintText: context.l10n.selectMonth,
               border: OutlineInputBorder(),
             ),
             items: List.generate(
@@ -131,16 +135,16 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                   },
           ),
           const SizedBox(height: AppSpacing.lg),
-          const Text('Day', style: TextStyle(fontWeight: FontWeight.w600)),
+          Text(context.l10n.day, style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<int>(
             initialValue: _day != null && _day! <= _daysInSelectedMonth
                 ? _day
                 : null,
             isExpanded: true,
-            decoration: const InputDecoration(
-              hintText: 'Select day',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              hintText: context.l10n.selectDay,
+              border: const OutlineInputBorder(),
             ),
             items: List.generate(
               _daysInSelectedMonth,
@@ -156,14 +160,17 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                   },
           ),
           const SizedBox(height: AppSpacing.lg),
-          const Text('Year', style: TextStyle(fontWeight: FontWeight.w600)),
+          Text(
+            context.l10n.year,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: AppSpacing.sm),
           DropdownButtonFormField<int>(
             initialValue: _year,
             isExpanded: true,
-            decoration: const InputDecoration(
-              hintText: 'Select year',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              hintText: context.l10n.selectYear,
+              border: const OutlineInputBorder(),
             ),
             items: List.generate(currentYear - 1899, (index) {
               final year = currentYear - index;
@@ -197,7 +204,7 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AuthPrimaryButton(
-              label: 'Continue',
+              label: context.l10n.continueLabel,
               onPressed: widget.onContinue,
               isLoading: widget.state.isLoading,
               isEnabled: _month != null && _day != null && _year != null,
@@ -219,9 +226,9 @@ class _DateOfBirthScreenState extends State<DateOfBirthScreen> {
                       borderRadius: BorderRadius.circular(30),
                     ),
                   ),
-                  child: const Text(
-                    'GO TO LOGIN',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.goToLogin,
+                    style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1,
                     ),

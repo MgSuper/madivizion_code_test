@@ -32,48 +32,323 @@
   "@auto": {
     "description": "Label for the auto theme selection option"
   },
-  "skip": "Skip",
-  "@skip": {
-    "description": "Label for onboarding skip"
-  },
   "next": "Next",
   "@next": {
     "description": "Label for onboarding next"
   },
-  "getStarted": "Get Started",
+  "getStarted": "Let's Get Started",
   "@getStarted": {
     "description": "Label for onboarding getStarted"
   },
-  "onboardingTitle1": "Launch ideas faster",
-  "@onboardingTitle1": {
-    "description": "Label for onboarding title 1"
+  "birthdayQuestion": "When is your birthday?",
+  "@birthdayQuestion": {
+    "description": "Question asking the member for their birthday"
   },
-  "onboardingDesc1": "Start your next Flutter app with production-ready architecture, themes, routing, and localization already setup.",
-  "@onboardingDesc1": {
-    "description": "Label for onboarding title 1 description"
+  "enterDateOfBirth": "Enter your date of birth.",
+  "@enterDateOfBirth": {
+    "description": "Instruction for entering date of birth"
   },
-  "onboardingTitle2": "Built for serious startups",
-  "@onboardingTitle2": {
-    "description": "Label for onboarding title 2"
+  "month": "Month",
+  "@month": {
+    "description": "Month field label"
   },
-  "onboardingDesc2": "Use clean structure, scalable state management, networking, and CI/CD from day one.",
-  "@onboardingDesc2": {
-    "description": "Label for onboarding title 2 description"
+  "selectMonth": "Select month",
+  "@selectMonth": {
+    "description": "Hint for selecting a month"
   },
-  "onboardingTitle3": "Save weeks of setup",
-  "@onboardingTitle3": {
-    "description": "Label for onboarding title 3"
+  "day": "Day",
+  "@day": {
+    "description": "Day field label"
   },
-  "onboardingDesc3": "No more repeating flavors, rename configs, tests, icons, or boilerplate every new project.",
-  "@onboardingDesc3": {
-    "description": "Label for onboarding title 3 description"
+  "selectDay": "Select day",
+  "@selectDay": {
+    "description": "Hint for selecting a day"
   },
-  "onboardingTitle4": "Build. Launch. Grow.",
-  "@onboardingTitle4": {
-    "description": "Label for onboarding title 4"
+  "year": "Year",
+  "@year": {
+    "description": "Year field label"
   },
-  "onboardingDesc4": "Focus on solving real problems and shipping products faster with Startup Launch.",
-  "@onboardingDesc4": {
-    "description": "Label for onboarding title 4 description"
+  "selectYear": "Select year",
+  "@selectYear": {
+    "description": "Hint for selecting a year"
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Label for the continue button"
+  },
+  "goToLogin": "GO TO LOGIN",
+  "@goToLogin": {
+    "description": "Button label for navigating to login"
+  },
+  "nameQuestion": "What is your name?",
+  "@nameQuestion": {
+    "description": "Question asking the member for their name"
+  },
+  "enterNameDescription": "Please enter your name as you would like us to address you.",
+  "@enterNameDescription": {
+    "description": "Instruction for entering the member's name"
+  },
+  "firstName": "First name",
+  "@firstName": {
+    "description": "First name field label"
+  },
+  "enterFirstName": "Enter your first name",
+  "@enterFirstName": {
+    "description": "Hint for the first name field"
+  },
+  "lastName": "Last name",
+  "@lastName": {
+    "description": "Last name field label"
+  },
+  "enterLastName": "Enter your last name",
+  "@enterLastName": {
+    "description": "Hint for the last name field"
+  },
+  "verifyPhoneNumber": "Verify your phone number",
+  "@verifyPhoneNumber": {
+    "description": "Title for phone number verification"
+  },
+  "verificationCodeSentTo": "Enter the 6-digit verification code sent to {phoneNumber}",
+  "@verificationCodeSentTo": {
+    "description": "Instruction showing where the verification code was sent",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "tooManyIncorrectAttempts": "Too many incorrect attempts. Please request a new code.",
+  "@tooManyIncorrectAttempts": {
+    "description": "Error shown after too many incorrect verification attempts"
+  },
+  "verifyingCode": "Verifying code...",
+  "@verifyingCode": {
+    "description": "Loading message while verifying the code"
+  },
+  "resendCodeIn": "Resend code in {seconds}",
+  "@resendCodeIn": {
+    "description": "Countdown before the verification code can be resent",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "didntReceiveCode": "Didn't receive the code?",
+  "@didntReceiveCode": {
+    "description": "Prompt asking whether the member received the verification code"
+  },
+  "demoVerificationCode": "Demo verification code: 123456",
+  "@demoVerificationCode": {
+    "description": "Demo verification code displayed during development"
+  },
+  "createAccount": "Create your account",
+  "@createAccount": {
+    "description": "Title for account registration"
+  },
+  "welcomeBack": "Welcome back",
+  "@welcomeBack": {
+    "description": "Welcome message for returning members"
+  },
+  "enterPhoneToGetStarted": "Enter your phone number to get started.",
+  "@enterPhoneToGetStarted": {
+    "description": "Instruction for entering phone number during registration"
+  },
+  "enterPhoneToContinue": "Enter your phone number to continue.",
+  "@enterPhoneToContinue": {
+    "description": "Instruction for entering phone number during login"
+  },
+  "phoneNumber": "Phone number",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "numberNotRegistered": "This number is not registered yet.",
+  "@numberNotRegistered": {
+    "description": "Message shown when a phone number has no registered account"
+  },
+  "createAnAccount": "Create an account",
+  "@createAnAccount": {
+    "description": "Action to create a new account"
+  },
+  "dontHaveAccount": "Don't have an account?",
+  "@dontHaveAccount": {
+    "description": "Prompt for members who do not have an account"
+  },
+  "signUp": "Sign up",
+  "@signUp": {
+    "description": "Action to register a new account"
+  },
+  "welcomeToJDonuts": "Welcome to J’Donuts!",
+  "@welcomeToJDonuts": {
+    "description": "General welcome message after registration"
+  },
+  "welcomeToJDonutsWithName": "Welcome to J’Donuts, {name}!",
+  "@welcomeToJDonutsWithName": {
+    "description": "Personalized welcome message after registration",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountReadyDescription": "Your account is ready. Let’s make every mood a little sweeter.",
+  "@accountReadyDescription": {
+    "description": "Description displayed after successful account registration"
+  },
+  "letsExplore": "LET'S EXPLORE",
+  "@letsExplore": {
+    "description": "Button to start exploring the application"
+  },
+  "rewards": "Rewards",
+  "@rewards": {
+    "description": "Rewards navigation label"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile navigation label"
+  },
+  "wallet": "Wallet",
+  "@wallet": {
+    "description": "Wallet navigation label"
+  },
+  "offlineMessage": "You are offline. Showing saved data.",
+  "@offlineMessage": {
+    "description": "Banner displayed when the application is offline"
+  },
+  "exploreNow": "Explore now",
+  "@exploreNow": {
+    "description": "Button to explore available products"
+  },
+  "orderOnline": "Order online",
+  "@orderOnline": {
+    "description": "Button to start ordering online"
+  },
+  "nearbyShops": "Nearby shops",
+  "@nearbyShops": {
+    "description": "Title for nearby shop section"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Button to retry an unsuccessful operation"
+  },
+  "seasonalSpecials": "Seasonal specials",
+  "@seasonalSpecials": {
+    "description": "Title for seasonal special products section"
+  },
+  "popular": "Popular 🔥",
+  "@popular": {
+    "description": "Title for popular products section"
+  },
+  "orderAgain": "Order again",
+  "@orderAgain": {
+    "description": "Title for previously ordered products section"
+  },
+  "roundFoodForEveryMood": "Round food for every mood",
+  "@roundFoodForEveryMood": {
+    "description": "Home screen promotional headline"
+  },
+  "favoriteTreatsDescription": "Your favorite J’Donuts treats are just a few taps away.",
+  "@favoriteTreatsDescription": {
+    "description": "Home screen promotional description"
+  },
+  "letsGetStarted": "Let’s get started",
+  "@letsGetStarted": {
+    "description": "Call to action for getting started"
+  },
+  "logIn": "Log in",
+  "@logIn": {
+    "description": "Login action label"
+  },
+  "orContinueWith": "Or continue with",
+  "@orContinueWith": {
+    "description": "Label introducing alternative sign-in options"
+  },
+  "addToCart": "ADD TO CART",
+  "@addToCart": {
+    "description": "Button label for adding a product to cart"
+  },
+  "whatsThis": "What's this?",
+  "@whatsThis": {
+    "description": "Label for additional product information"
+  },
+  "newBadge": "New",
+  "@newBadge": {
+    "description": "Badge displayed on new products"
+  },
+  "noChallengesAvailable": "No challenges available right now.",
+  "@noChallengesAvailable": {
+    "description": "Empty state message when there are no rewards challenges"
+  },
+  "comingSoon": "Coming Soon!",
+  "@comingSoon": {
+    "description": "Message for a feature that is not yet available"
+  },
+  "giftsComingSoonDescription": "Exciting gifts and rewards are on their way.",
+  "@giftsComingSoonDescription": {
+    "description": "Description for the upcoming gifts and rewards section"
+  },
+  "jDonutsRewards": "J'Donuts Rewards",
+  "@jDonutsRewards": {
+    "description": "Title for the loyalty rewards screen"
+  },
+  "totalPoints": "Total points",
+  "@totalPoints": {
+    "description": "Label showing the member's total reward points"
+  },
+  "eatMoreEarnMore": "Eat more earn more",
+  "@eatMoreEarnMore": {
+    "description": "Rewards tab label for earning points"
+  },
+  "gift": "Gift",
+  "@gift": {
+    "description": "Rewards gift tab label"
+  },
+  "silver": "Silver",
+  "@silver": {
+    "description": "Silver membership tier label"
+  },
+  "gold": "Gold",
+  "@gold": {
+    "description": "Gold membership tier label"
+  },
+  "platinum": "Platinum",
+  "@platinum": {
+    "description": "Platinum membership tier label"
+  },
+  "currentTier": "You're here now",
+  "@currentTier": {
+    "description": "Message displayed for the member's current loyalty tier"
+  },
+  "nextTier": "Your next tier",
+  "@nextTier": {
+    "description": "Message displayed for the next loyalty tier"
+  },
+  "upcomingTier": "You'll be here soon",
+  "@upcomingTier": {
+    "description": "Message displayed for a future loyalty tier"
+  },
+  "memberInformationUnavailable": "Member information not available",
+  "@memberInformationUnavailable": {
+    "description": "Message shown when member information cannot be loaded"
+  },
+  "logoutConfirmation": "Are you sure you want to log out of your account?",
+  "@logoutConfirmation": {
+    "description": "Confirmation message before logging out"
+  },
+  "logoutQuestion": "Log out?",
+  "@logoutQuestion": {
+    "description": "Title of the logout confirmation dialog"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel action label"
+  },
+  "logOut": "Log Out",
+  "@logOut": {
+    "description": "Button label for logging out"
+  },
+  "logoutFailed": "Unable to log out. Please try again.",
+  "@logoutFailed": {
+    "description": "Error message shown when logout fails"
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jdonuts/app/theme/app_spacing.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_error_text.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_primary_button.dart';
@@ -26,15 +27,14 @@ class NameScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AuthStepLayout(
-      title: 'What is your name?',
-      description:
-          'Please enter your name as you would like us to address you.',
+      title: context.l10n.nameQuestion,
+      description: context.l10n.enterNameDescription,
       form: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'First name',
-            style: TextStyle(fontWeight: FontWeight.w600),
+          Text(
+            context.l10n.firstName,
+            style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: AppSpacing.sm),
           TextField(
@@ -44,7 +44,7 @@ class NameScreen extends StatelessWidget {
             textInputAction: TextInputAction.next,
             onChanged: onFirstNameChanged,
             decoration: InputDecoration(
-              hintText: 'Enter your first name',
+              hintText: context.l10n.enterFirstName,
               border: const OutlineInputBorder(),
               errorText: state.firstNameError.isEmpty
                   ? null
@@ -52,9 +52,9 @@ class NameScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const Text(
-            'Last name',
-            style: TextStyle(fontWeight: FontWeight.w600),
+          Text(
+            context.l10n.lastName,
+            style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: AppSpacing.sm),
           TextField(
@@ -65,7 +65,7 @@ class NameScreen extends StatelessWidget {
             onChanged: onLastNameChanged,
             onSubmitted: (_) => onContinue(),
             decoration: InputDecoration(
-              hintText: 'Enter your last name',
+              hintText: context.l10n.enterLastName,
               border: const OutlineInputBorder(),
               errorText: state.lastNameError.isEmpty
                   ? null
@@ -86,7 +86,7 @@ class NameScreen extends StatelessWidget {
           AppSpacing.lg,
         ),
         child: AuthPrimaryButton(
-          label: 'Continue',
+          label: context.l10n.continueLabel,
           onPressed: onContinue,
           isLoading: state.isLoading,
         ),

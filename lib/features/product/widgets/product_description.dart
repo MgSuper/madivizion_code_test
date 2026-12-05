@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class ProductDescription extends StatelessWidget {
   const ProductDescription({super.key, required this.description});
@@ -10,16 +11,16 @@ class ProductDescription extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(
+        SizedBox(
           width: 95,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.help, color: Color(0xFF8BC34A), size: 22),
-              SizedBox(height: 5),
+              const Icon(Icons.help, color: Color(0xFF8BC34A), size: 22),
+              const SizedBox(height: 5),
               Text(
-                "What's this?",
-                style: TextStyle(
+                context.l10n.whatsThis,
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF303030),

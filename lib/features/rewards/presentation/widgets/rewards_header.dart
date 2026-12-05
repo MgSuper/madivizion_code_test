@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class RewardsHeader extends StatelessWidget {
   const RewardsHeader({super.key});
@@ -9,10 +10,10 @@ class RewardsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            "J'Donuts Rewards",
-            style: TextStyle(
+            context.l10n.jDonutsRewards,
+            style: const TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.w800,
               color: Color(0xFF34313B),

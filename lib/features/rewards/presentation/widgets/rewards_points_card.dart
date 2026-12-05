@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class RewardsPointsCard extends StatelessWidget {
   const RewardsPointsCard({super.key, required this.points});
@@ -36,9 +37,9 @@ class RewardsPointsCard extends StatelessWidget {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Total points',
-                style: TextStyle(
+              Text(
+                context.l10n.totalPoints,
+                style: const TextStyle(
                   color: pink,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jdonuts/app/theme/app_colors.dart';
 import 'package:jdonuts/app/theme/app_spacing.dart';
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/widgets/auth_primary_button.dart';
 
@@ -18,8 +19,8 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = state.member?.firstName ?? state.firstName;
     final greeting = name.isEmpty
-        ? 'Welcome to J’Donuts!'
-        : 'Welcome to J’Donuts, $name!';
+        ? context.l10n.welcomeToJDonuts
+        : context.l10n.welcomeToJDonutsWithName(name);
 
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.pageHorizontal),
@@ -49,7 +50,7 @@ class WelcomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'Your account is ready. Let’s make every mood a little sweeter.',
+            context.l10n.accountReadyDescription,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -58,7 +59,7 @@ class WelcomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xxl),
           AuthPrimaryButton(
-            label: "LET'S EXPLORE",
+            label: context.l10n.letsExplore,
             onPressed: onContinue,
             isLoading: state.isLoading,
           ),

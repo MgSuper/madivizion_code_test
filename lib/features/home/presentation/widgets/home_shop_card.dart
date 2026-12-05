@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:jdonuts/core/database/app_database.dart' as db;
+import 'package:jdonuts/core/extensions/l10n.dart';
 
 class HomeShopCard extends StatelessWidget {
   const HomeShopCard({super.key, required this.shop});
@@ -49,20 +50,20 @@ class HomeShopCard extends StatelessWidget {
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 const SizedBox(height: 10),
-                const Row(
+                Row(
                   children: [
                     Text(
-                      'Explore now',
-                      style: TextStyle(
+                      context.l10n.exploreNow,
+                      style: const TextStyle(
                         color: Color(0xFFFF6B81),
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
                     ),
-                    Spacer(),
+                    const Spacer(),
                     Text(
-                      'Order online',
-                      style: TextStyle(
+                      context.l10n.orderOnline,
+                      style: const TextStyle(
                         color: Color(0xFFFF6B81),
                         fontWeight: FontWeight.w600,
                         fontSize: 12,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jdonuts/app/theme/app_motion.dart';
 import 'package:jdonuts/core/database/app_database.dart' as db;
+import 'package:jdonuts/core/extensions/l10n.dart';
 import 'package:jdonuts/features/rewards/presentation/widgets/rewards_challenge_card.dart';
 
 class RewardsChallengeList extends StatefulWidget {
@@ -78,9 +79,9 @@ class _RewardsChallengeListState extends State<RewardsChallengeList>
   @override
   Widget build(BuildContext context) {
     if (widget.challenges.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 40),
-        child: Center(child: Text('No challenges available right now.')),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 40),
+        child: Center(child: Text(context.l10n.noChallengesAvailable)),
       );
     }
 
