@@ -195,9 +195,9 @@ build/app/outputs/flutter-apk/app-release.apk
 
 ### iOS Simulator build
 
-```bash
-wait I 
-```
+Build the iOS application for the Simulator in Debug mode:
+
+flutter build ios --simulator --debug
 
 The Simulator application is generated under:
 
