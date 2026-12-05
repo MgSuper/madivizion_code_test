@@ -5,6 +5,7 @@ import 'package:jdonuts/features/auth/domain/repositories/auth_repository.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:jdonuts/features/auth/presentation/bloc/auth_state.dart';
 import 'package:jdonuts/features/auth/presentation/screens/auth_flow_screen.dart';
+import 'package:jdonuts/l10n/generated/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -25,6 +26,9 @@ void main() {
   Future<void> pumpAuthScreen(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: BlocProvider<AuthCubit>.value(
           value: cubit,
           child: const AuthFlowScreen(),
@@ -51,6 +55,10 @@ void main() {
     expect(cubit.state.step, AuthStep.name);
   }
 
+  Finder continueButton() {
+    return find.widgetWithText(ElevatedButton, 'CONTINUE');
+  }
+
   group('Login widget tests', () {
     testWidgets('displays validation error when phone number is empty', (
       tester,
@@ -59,7 +67,7 @@ void main() {
 
       await pumpAuthScreen(tester);
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(continueButton());
       await tester.pump();
 
       expect(cubit.state.phoneError, isNotEmpty);
@@ -75,7 +83,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField).first, '12345');
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(continueButton());
       await tester.pump();
 
       expect(cubit.state.phoneError, isNotEmpty);
@@ -91,7 +99,7 @@ void main() {
 
       await pumpAuthScreen(tester);
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(continueButton());
       await tester.pump();
 
       expect(cubit.state.firstNameError, isNotEmpty);
@@ -109,7 +117,7 @@ void main() {
 
       await tester.enterText(find.byType(TextField).first, 'Yaminn');
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(continueButton());
       await tester.pump();
 
       expect(cubit.state.firstNameError, isEmpty);

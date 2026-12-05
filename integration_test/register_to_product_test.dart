@@ -7,6 +7,7 @@ import 'package:jdonuts/app/localization/locale_cubit.dart';
 import 'package:jdonuts/core/config/app_config.dart';
 import 'package:jdonuts/core/database/database_seeder.dart';
 import 'package:jdonuts/core/di/service_locator.dart';
+import 'package:jdonuts/l10n/generated/app_localizations.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -35,9 +36,14 @@ void main() {
 
       // 1. Enter phone number.
       final phoneField = find.byType(TextField).first;
+      final continueLabel = AppLocalizations.of(
+        tester.element(find.byType(TextField).first),
+      )!.continueLabel;
       await tester.enterText(phoneField, phone);
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(
+        find.widgetWithText(ElevatedButton, continueLabel.toUpperCase()),
+      );
       await tester.pumpAndSettle();
 
       // 2. Enter the demo OTP.
@@ -54,7 +60,9 @@ void main() {
       await tester.enterText(nameFields.at(0), 'Integration');
       await tester.enterText(nameFields.at(1), 'Tester');
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(
+        find.widgetWithText(ElevatedButton, continueLabel.toUpperCase()),
+      );
       await tester.pumpAndSettle();
 
       // 4. Select date of birth.
@@ -93,7 +101,9 @@ void main() {
       await tester.tapAt(yearPosition);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(
+        find.widgetWithText(ElevatedButton, continueLabel.toUpperCase()),
+      );
       await tester.pumpAndSettle();
 
       debugPrint('===== CURRENT SCREEN TEXTS =====');
